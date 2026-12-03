@@ -226,10 +226,10 @@ function main(config, profileName) {
   
   rules.push("DOMAIN-SUFFIX,agentrouter.org,加拿大-IPv6");
   rules.push("DOMAIN-SUFFIX,ps.air-outer.com,加拿大-IPv6");
-  rules.push("DOMAIN-SUFFIX,chatgpt.com,日本-aws1");
-  rules.push("DOMAIN-SUFFIX,openai.com,日本-aws1");
-  rules.push("DOMAIN-SUFFIX,claude.com,日本-aws1");
-  rules.push("DOMAIN-SUFFIX,claude.ai,日本-aws1");
+  rules.push("DOMAIN-SUFFIX,chatgpt.com,日本aws-1");
+  rules.push("DOMAIN-SUFFIX,openai.com,日本aws-1");
+  rules.push("DOMAIN-SUFFIX,claude.com,日本aws-1");
+  rules.push("DOMAIN-SUFFIX,claude.ai,日本aws-1");
   ipv6Domains.forEach(function(d) { rules.push("DOMAIN-SUFFIX," + d + "," + directName); });
   ipv6ExactDomains.forEach(function(d) { rules.push("DOMAIN," + d + "," + directName); });
   // Retain explicit blocking rules; remove public/China DIRECT rules that fail on IPv4.
