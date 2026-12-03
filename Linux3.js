@@ -7,7 +7,7 @@ function main(config, profileName) {
   // Representative web/API/image/CDN hosts in these families were tested locally.
   const ipv6Domains = [
     "bilibili.com", "biliapi.com", "biliapi.net",
-    "bilivideo.com", "hdslb.com", "biliimg.com", "bilicdn1.com", "steamcontent.com", "pinduoduo.com","feishu.cn",
+    "bilivideo.com", "hdslb.com", "biliimg.com", "bilicdn1.com", "steamcontent.com", "pinduoduo.com",
     // 2026-11-22 suffix trials: network/TLS evidence only; untested subdomains are not business-verified.
     "weibo.com",
     "iqiyi.com",
@@ -23,7 +23,12 @@ function main(config, profileName) {
     "douyinpic.com",
     "douyinvod.com",
     "douyincdn.com",
-    "douyinstatic.com"
+    "douyinstatic.com",
+    // 2026-12-03 QQ/WeChat Bilibili-style suffix trial; sampled IPv6/TLS only, not full business validation.
+    "qq.com",
+    "qpic.cn",
+    "qlogo.cn",
+    "weixin.com"
   ];
   // Exact hosts with verified IPv6 HTTPS connectivity (2026-11-16).
   // Keep untested siblings on the existing proxy fallback.
@@ -31,12 +36,8 @@ function main(config, profileName) {
       // Additional exact-host trials verified over IPv6 on 2026-11-17.
       // Root-path reachability only; actual resources remain a user-side trial.
       "a.nel.cloudflare.com",
-      "appcfg.v.qq.com",
       "aps.amap.com",
       "cdn.exp.xiaomi.com",
-      "configsvr.msf.3g.qq.com",
-      "findermp.video.qq.com",
-      "h.trace.qq.com",
       "meteorology.caiyuncdn.com",
       "mifi-mp-fds.help.jr.mi.com",
       "pfga-accelerate.market.xiaomi.com",
@@ -45,33 +46,11 @@ function main(config, profileName) {
       // PS5 download trial: IPv6 only; no airport fallback (2026-11-17).
       "gst.prod.dl.playstation.net",
       // Exact video-host trials: IPv6 TLS verified; playback requires observation (2026-11-17).
-      "gchat.qpic.cn",
-      "c2cpicdw.qpic.cn",
       // Exact-host trial: network/TLS reachable; business resource not verified (2026-11-19).
-      "mpvideo.qpic.cn",
-      "wximg.wxs.qq.com",
-      "q1.qlogo.cn",
-      "q2.qlogo.cn",
-      "q4.qlogo.cn",
-      "thirdqq.qlogo.cn",
-      "ssl.ptlogin2.qq.com",
-      "ui.ptlogin2.qq.com",
-      "im.qq.com",
-      "shortcloud.weixin.com",
-      "wx.qlogo.cn",
-      "mmbiz.qlogo.cn",
-      "weixin.qq.com",
-      "mp.weixin.qq.com",
-      "wx.qq.com",
-      "dldir1v6.qq.com",
       "multimedia.nt.qq.com.cn",
       "res.wxqcloud.qq.com.cn",
       "mcs.zijieapi.com",
       "client-update.akamai.steamstatic.com",
-      "mcs.zijieapi.com",
-      "download-cdn.jetbrains.com",
-      "bjbgp01.baidupcs.com",
-      "mirrors.ustc.edu.cn",
       // 2026-11-19 precise-host IPv6 trials: physical IPv6/TLS verified; business flows not verified.
 
       "www.jd.com",
@@ -79,7 +58,6 @@ function main(config, profileName) {
       "www.163.com",
 
       // 2026-11-22 exact NAT trial: IPv6 UDP/STUN verified; game dependence not yet verified.
-      "twns.p2ptun.qq.com",
     // 2026-12-02 Douyin amemv.com verified exact IPv6 hosts (suffix kept on proxy due to many IPv4-only api3 hosts).
     "api.amemv.com",
     "api3-social-m-lq.amemv.com",
@@ -90,10 +68,36 @@ function main(config, profileName) {
     "webcast5-normal-c-lq.amemv.com"
   ];
   // 2026-11-23 user-authorized exact service trials; probes verify network/TLS, not business.
-  const fallbackTrials = [{"host":"rcpc-sdk-access.m.qq.com","name":"试用回退·rcpcSDK","status":"404"},{"host":"q.qlogo.cn","name":"试用回退·QQ头像","status":"400"}];
+  // QQ avatar and rcpcSDK now follow the deterministic suffix policy; no paid automatic fallback.
+  const fallbackTrials = [];
   const gameProxyDomains = ["pvp.ingame.qq.com","msdk.qq.com","receiver.tdm.qq.com","predownload.tmga.qq.com","first.smoba.qq.com"];
 
   const ipv4Exceptions = [
+    // 2026-12-03 QQ/WeChat exact proxy exceptions: no usable AAAA or proprietary messaging protocol unverified.
+    "qq.com",
+    "dldir1.qq.com",
+    "dlied1.qq.com",
+    "cdnimg.3g.qq.com",
+    "msfwifi.3g.qq.com",
+    "msf.3g.qq.com",
+    "check.ptlogin2.qq.com",
+    "id.qq.com",
+    "nt.qq.com",
+    "res.wx.qq.com",
+    "szshort.weixin.qq.com",
+    "szlong.weixin.qq.com",
+    "szextshort.weixin.qq.com",
+    "qpic.cn",
+    "mmbiz.qpic.cn",
+    "wx.qpic.cn",
+    "short.weixin.qq.com",
+    "long.weixin.qq.com",
+    "extshort.weixin.qq.com",
+    "hkshort.weixin.qq.com",
+    "hklong.weixin.qq.com",
+    "hkextshort.weixin.qq.com",
+    "res2.wx.qq.com",
+    "qzone.qq.com",
     "broadcast.chat.bilibili.com",
     // User-requested IPv4/proxy exception; proxy routing, not a hard IPv4 guarantee.
     "img.pddpic.com",
@@ -132,8 +136,7 @@ function main(config, profileName) {
     "v5-cold.douyinvod.com",
     "v6-web.douyinvod.com",
     "pull-hls-l1.douyincdn.com",
-    "pull-l3.douyincdn.com",
-    "internal-api-drive-stream.feishu.cn"
+    "pull-l3.douyincdn.com"
   ];
 
   const originalRules = Array.isArray(config.rules) ? config.rules : [];
@@ -226,10 +229,10 @@ function main(config, profileName) {
   
   rules.push("DOMAIN-SUFFIX,agentrouter.org,加拿大-IPv6");
   rules.push("DOMAIN-SUFFIX,ps.air-outer.com,加拿大-IPv6");
-  rules.push("DOMAIN-SUFFIX,chatgpt.com,日本aws-1");
-  rules.push("DOMAIN-SUFFIX,openai.com,日本aws-1");
-  rules.push("DOMAIN-SUFFIX,claude.com,日本aws-1");
-  rules.push("DOMAIN-SUFFIX,claude.ai,日本aws-1");
+  rules.push("DOMAIN-SUFFIX,chatgpt.com,加拿大-IPv6");
+  rules.push("DOMAIN-SUFFIX,openai.com,加拿大-IPv6");
+  rules.push("DOMAIN-SUFFIX,claude.com,加拿大-IPv6");
+  rules.push("DOMAIN-SUFFIX,claude.ai,加拿大-IPv6");
   ipv6Domains.forEach(function(d) { rules.push("DOMAIN-SUFFIX," + d + "," + directName); });
   ipv6ExactDomains.forEach(function(d) { rules.push("DOMAIN," + d + "," + directName); });
   // Retain explicit blocking rules; remove public/China DIRECT rules that fail on IPv4.
