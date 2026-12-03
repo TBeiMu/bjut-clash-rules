@@ -7,7 +7,7 @@ function main(config, profileName) {
   // Representative web/API/image/CDN hosts in these families were tested locally.
   const ipv6Domains = [
     "bilibili.com", "biliapi.com", "biliapi.net",
-    "bilivideo.com", "hdslb.com", "biliimg.com", "bilicdn1.com", "steamcontent.com", "pinduoduo.com",
+    "bilivideo.com", "hdslb.com", "biliimg.com", "bilicdn1.com", "steamcontent.com", "pinduoduo.com","feishu.cn",
     // 2026-11-22 suffix trials: network/TLS evidence only; untested subdomains are not business-verified.
     "weibo.com",
     "iqiyi.com",
@@ -68,6 +68,10 @@ function main(config, profileName) {
       "res.wxqcloud.qq.com.cn",
       "mcs.zijieapi.com",
       "client-update.akamai.steamstatic.com",
+      "mcs.zijieapi.com",
+      "download-cdn.jetbrains.com",
+      "bjbgp01.baidupcs.com",
+      "mirrors.ustc.edu.cn",
       // 2026-11-19 precise-host IPv6 trials: physical IPv6/TLS verified; business flows not verified.
 
       "www.jd.com",
@@ -128,7 +132,8 @@ function main(config, profileName) {
     "v5-cold.douyinvod.com",
     "v6-web.douyinvod.com",
     "pull-hls-l1.douyincdn.com",
-    "pull-l3.douyincdn.com"
+    "pull-l3.douyincdn.com",
+    "internal-api-drive-stream.feishu.cn"
   ];
 
   const originalRules = Array.isArray(config.rules) ? config.rules : [];
